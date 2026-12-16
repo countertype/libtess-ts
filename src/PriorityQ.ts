@@ -2,9 +2,9 @@
 // array (for initial vertices) with a heap (for intersections
 // discovered during the sweep)
 
-import { Vertex } from './Mesh';
-import { PriorityQHeap } from './PriorityQHeap';
-import { vertLeq } from './Geom';
+import { Vertex } from './Mesh.js';
+import { PriorityQHeap } from './PriorityQHeap.js';
+import { vertLeq } from './Geom.js';
 
 // Below this vertex count, use heap-only mode to avoid the overhead
 // of sorted-array allocation + Array.sort for small polygons

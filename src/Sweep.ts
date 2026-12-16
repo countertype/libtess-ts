@@ -1,10 +1,10 @@
-import { vertLeq, edgeSign, vertEq, intersect, vertL1dist, edgeGoesLeft, edgeGoesRight } from './Geom';
-import { assert } from './Assert';
-import { PriorityQ } from './PriorityQ';
-import { WINDING } from './types';
-import { DictNode, Vertex, Mesh, HalfEdge } from './Mesh';
-import { Dict } from './Dict';
-import { GluTesselator } from './GluTesselator';
+import { vertLeq, edgeSign, vertEq, intersect, vertL1dist, edgeGoesLeft, edgeGoesRight } from './Geom.js';
+import { assert } from './Assert.js';
+import { PriorityQ } from './PriorityQ.js';
+import { WINDING } from './types.js';
+import { DictNode, Vertex, Mesh, HalfEdge } from './Mesh.js';
+import { Dict } from './Dict.js';
+import { GluTesselator } from './GluTesselator.js';
 
 // Scratch objects reused across sweep events to reduce allocations
 let isectScratch: Vertex | null = null;

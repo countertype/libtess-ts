@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.0] - 2026-12-15
+
+- Fixed type declarations under `moduleResolution: "node16"` / `"nodenext"` ([#2](https://github.com/countertype/libtess-ts/issues/2))
+- Updated dev dependencies
+
 ## [0.0.2] - 2026-07-02
 
 Performance release. Output is byte-identical to 0.0.1 on all test fixtures.

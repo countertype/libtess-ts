@@ -1,7 +1,7 @@
 // Monotone region tessellation
 
-import { Mesh, Face, HalfEdge } from './Mesh';
-import { vertLeq, edgeGoesLeft, edgeGoesRight, edgeSign } from './Geom';
+import { Mesh, Face, HalfEdge } from './Mesh.js';
+import { vertLeq, edgeGoesLeft, edgeGoesRight, edgeSign } from './Geom.js';
 
 export class TessMono {
   static addWinding(eDst: HalfEdge, eSrc: HalfEdge): void {
