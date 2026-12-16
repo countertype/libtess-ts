@@ -1,8 +1,8 @@
 // Binary heap for dynamic priority queue operations, using flat typed
 // arrays for node/handle indirection
 
-import { assert } from './Assert';
-import { Vertex } from './Mesh';
+import { assert } from './Assert.js';
+import { Vertex } from './Mesh.js';
 
 export class PriorityQHeap {
   max: number = 0;

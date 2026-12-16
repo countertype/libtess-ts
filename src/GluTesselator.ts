@@ -1,12 +1,12 @@
-import { WINDING, GLU_TESS, V3, V2, CombineCallback } from './types';
-import { Mesh, HalfEdge, Vertex } from './Mesh';
-import { computeInterior } from './Sweep';
-import * as Normal from './Normal';
-import { TessMono } from './TessMono';
-import { PriorityQ } from './PriorityQ';
-import { Dict } from './Dict';
-import { DEBUG } from './Assert';
-import { renderMesh, renderBoundary as renderBoundaryMesh, setWindingNumber, renderMonotoneDirect } from './Render';
+import { WINDING, GLU_TESS, V3, V2, CombineCallback } from './types.js';
+import { Mesh, HalfEdge, Vertex } from './Mesh.js';
+import { computeInterior } from './Sweep.js';
+import * as Normal from './Normal.js';
+import { TessMono } from './TessMono.js';
+import { PriorityQ } from './PriorityQ.js';
+import { Dict } from './Dict.js';
+import { DEBUG } from './Assert.js';
+import { renderMesh, renderBoundary as renderBoundaryMesh, setWindingNumber, renderMonotoneDirect } from './Render.js';
 
 // The begin/end calls must be properly nested
 enum TessState {

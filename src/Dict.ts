@@ -1,6 +1,6 @@
-import { DictNode } from './Mesh';
-import { GluTesselator } from './GluTesselator';
-import { vertLeq, edgeSign, edgeEval } from './Geom';
+import { DictNode } from './Mesh.js';
+import { GluTesselator } from './GluTesselator.js';
+import { vertLeq, edgeSign, edgeEval } from './Geom.js';
 
 // edgeLeq lives here (rather than in Sweep) so Dict's search/insertBefore
 // hot loops call it directly without indirection

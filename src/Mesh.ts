@@ -1,6 +1,6 @@
 // Half-edge mesh data structure
 
-import { assert, DEBUG } from './Assert';
+import { assert, DEBUG } from './Assert.js';
 
 // DictNode doubles as the sweep-line active region, which avoids
 // the node->key->region indirection chain

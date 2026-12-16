@@ -3,8 +3,8 @@
 // Veach's original render.c optimizes for triangle fans/strips.
 // libtess.js simplified to GL_TRIANGLES only; we follow that for compatibility
 
-import { Mesh, Face, HalfEdge, Vertex } from './Mesh';
-import { TessCallbacks } from './types';
+import { Mesh, Face, HalfEdge, Vertex } from './Mesh.js';
+import { TessCallbacks } from './types.js';
 
 const GL_TRIANGLES = 4;
 const GL_LINE_LOOP = 2;

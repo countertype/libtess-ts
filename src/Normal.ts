@@ -1,7 +1,7 @@
 // Normal vector computation and projection utilities
 
-import { V3 } from './types';
-import { Vertex, Mesh, HalfEdge } from './Mesh';
+import { V3 } from './types.js';
+import { Vertex, Mesh, HalfEdge } from './Mesh.js';
 
 // Compute polygon normal from vertices
 export function computeNormal(mesh: Mesh, norm: V3): void {

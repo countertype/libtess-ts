@@ -1,4 +1,4 @@
-import { Vertex, HalfEdge } from './Mesh';
+import { Vertex, HalfEdge } from './Mesh.js';
 
 export function vertEq(u: Vertex, v: Vertex) {
   return u.s === v.s && u.t === v.t;
