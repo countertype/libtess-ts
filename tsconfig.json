@@ -10,6 +10,10 @@
     "esModuleInterop": true,
     "moduleResolution": "NodeNext",
     "forceConsistentCasingInFileNames": true,
+    "rootDir": "./src",
+    "outDir": "./build",
+    "sourceMap": true,
+    "inlineSources": true,
     "declaration": true,
     "declarationDir": "./types"
   },

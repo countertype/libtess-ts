@@ -1,6 +1,19 @@
-import typescript from '@rollup/plugin-typescript';
+import { readFileSync } from 'node:fs';
 import terser from '@rollup/plugin-terser';
 import stripAsserts from './rollup-plugin-strip-asserts.js';
+
+// tsc compiles src/ to build/ first; this loads its source maps so the
+// maps in dist/ point at src/*.ts rather than the intermediate JS
+const tscSourcemaps = {
+  name: 'tsc-sourcemaps',
+  load(id) {
+    try {
+      return { code: readFileSync(id, 'utf8'), map: readFileSync(id + '.map', 'utf8') };
+    } catch {
+      return null;
+    }
+  }
+};
 
 const banner = `/**
  * @license
@@ -138,13 +151,8 @@ const minifyConfig = {
 };
 
 export default {
-  input: './src/index.ts',
-  plugins: [
-    typescript({
-      declaration: false,
-      declarationDir: null
-    })
-  ],
+  input: './build/index.js',
+  plugins: [tscSourcemaps],
   output: [
     {
       file: './dist/libtess.es.js',

@@ -1,6 +1,6 @@
 {
   "name": "libtess-ts",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "description": "Optimized TypeScript port of libtess.js, itself based on the GLU tessellator. Fast, high quality polygon triangulation",
   "type": "module",
   "main": "./dist/libtess.min.js",
@@ -26,7 +26,7 @@
   "homepage": "https://github.com/countertype/libtess-ts",
   "bugs": "https://github.com/countertype/libtess-ts/issues",
   "scripts": {
-    "build": "rollup -c && tsc --emitDeclarationOnly",
+    "build": "tsc && rollup -c",
     "test": "vitest run",
     "test:watch": "vitest",
     "bench": "node benchmarks/benchmark.mjs",
@@ -51,13 +51,12 @@
   "license": "SGI-B-2.0",
   "sideEffects": false,
   "devDependencies": {
-    "@rollup/plugin-terser": "^1.0.0",
-    "@rollup/plugin-typescript": "^12.3.0",
+    "@rollup/plugin-terser": "^1.1.0",
     "libtess": "^1.2.2",
-    "prettier": "^3.8.1",
-    "rollup": "^4.57.1",
+    "prettier": "^3.10.3",
+    "rollup": "^4.71.1",
     "tess2": "^1.0.0",
-    "typescript": "^5.9.3",
-    "vitest": "^4.0.18"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }
