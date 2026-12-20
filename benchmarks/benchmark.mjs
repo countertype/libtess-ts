@@ -100,6 +100,28 @@ function makeStar(n) {
   return [c];
 }
 
+// Many separate contours: k*k irregular 12-gons on a grid, none touching.
+// Deterministic (fixed-seed LCG) so runs are comparable
+function makeGrid(k) {
+  let seed = 1;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const contours = [];
+  for (let i = 0; i < k; i++) {
+    for (let j = 0; j < k; j++) {
+      const cx = i * 10 + rnd();
+      const cy = j * 10 + rnd();
+      const c = [];
+      for (let q = 0; q < 12; q++) {
+        const a = (q / 12) * Math.PI * 2;
+        const r = 3 + rnd();
+        c.push(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      }
+      contours.push(c);
+    }
+  }
+  return contours;
+}
+
 // Real glyph 'e' with self-intersections (cubics flattened to polyline)
 function makeGlyphE() {
   const commands = [
@@ -512,6 +534,7 @@ const glyph   = makeGlyph();
 const glyphE  = makeGlyphE();
 const star1k  = makeStar(1000);
 const star7k  = makeStar(7000);
+const grid900 = makeGrid(30);
 const glyphEVerts = glyphE[0].length / 2;
 
 const W = 140;
@@ -546,6 +569,10 @@ bench3('Star 7Kv, no normal',
   () => coldJs2D(star7k, false, false),
   () => coldTs2D(star7k, false, false),
   () => coldTess2_2D(star7k, false, false));
+bench3('Grid 900 contours, 10.8Kv',
+  () => coldJs2D(grid900, true, false),
+  () => coldTs2D(grid900, true, false),
+  () => coldTess2_2D(grid900, false, false));
 
 // Section 2: Synthetic warm (JS vs TS only - tess2.js has no reuse path)
 console.log();
@@ -556,6 +583,7 @@ bench2('Glyph 60v, no normal',          warmJs2D(glyph, false, false), warmTs2D(
 bench2(`Glyph-e ${glyphEVerts}v, self-intersect`, warmJs2D(glyphE, true, true),  warmTs2D(glyphE, true, true));
 bench2('Star 1Kv, no normal',           warmJs2D(star1k, false, false), warmTs2D(star1k, false, false));
 bench2('Star 7Kv, no normal',           warmJs2D(star7k, false, false), warmTs2D(star7k, false, false));
+bench2('Grid 900 contours, 10.8Kv',     warmJs2D(grid900, true, false), warmTs2D(grid900, true, false));
 
 // Section 3: Third-party geometry cold, 3-way
 console.log();

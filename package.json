@@ -1,6 +1,6 @@
 {
   "name": "libtess-ts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Optimized TypeScript port of libtess.js, itself based on the GLU tessellator. Fast, high quality polygon triangulation",
   "type": "module",
   "main": "./dist/libtess.min.js",
