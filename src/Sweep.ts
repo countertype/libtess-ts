@@ -1078,6 +1078,9 @@ export function computeInterior(tess: GluTesselator, validate: boolean = true) {
 
   initEdgeDict(tess);
 
+  // No Face reference is held across a mesh operation during the sweep
+  tess.mesh.balanced = true;
+
   while ((v = tess.pq.extractMin()) !== null) {
     while (true) {
       vNext = tess.pq.min();
@@ -1101,6 +1104,8 @@ export function computeInterior(tess: GluTesselator, validate: boolean = true) {
     }
     sweepEvent(tess, v);
   }
+
+  tess.mesh.balanced = false;
 
   tess.event = tess.dict.min().eUp.Org;
 
