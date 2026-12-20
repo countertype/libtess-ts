@@ -189,8 +189,9 @@ All measurements use paired testing with 200 warmup iterations, 500 samples, and
 | Self-intersecting glyph, 224v | 84 us | 66 us | 118 us | -22% | +40% |
 | Star, 1K vertices | 395 us | 285 us | 605 us | -28% | +53% |
 | Star, 7K vertices | 3549 us | 2459 us | 5392 us | -31% | +52% |
+| Grid, 900 contours, 10.8Kv | 13482 us | 5559 us | 17612 us | -59% | +31% |
 | poly2tri dude, 104v | 43 us | 35 us | 47 us | -18% | +9% |
-| OSM building, 22v | 18 us | 11 us | 15 us | -40% | -18% |
+| OSM building, 22v | 15 us | 11 us | 17 us | -31% | +8% |
 | OSM NYC z14, 475v | 219 us | 156 us | 348 us | -29% | +59% |
 | Dense intersections, 40v | 822 us | 637 us | crash | -23% | crash |
 
@@ -202,6 +203,7 @@ All measurements use paired testing with 200 warmup iterations, 500 samples, and
 | Self-intersecting glyph, 224v | 88 us | 66 us | -26% | p < 0.0001 |
 | Star, 1K vertices | 443 us | 316 us | -29% | p < 0.0001 |
 | Star, 7K vertices | 4468 us | 3182 us | -29% | p < 0.0001 |
+| Grid, 900 contours, 10.8Kv | 13620 us | 5704 us | -58% | p < 0.0001 |
 | poly2tri dude, 104v | 44 us | 31 us | -29% | p < 0.0001 |
 | OSM NYC z14, 475v | 222 us | 148 us | -33% | p < 0.0001 |
 | Dense intersections, 40v | 858 us | 684 us | -20% | p < 0.0001 |
