@@ -179,32 +179,34 @@ tess.gluTessCallback(GLU_TESS.VERTEX, fn);
 
 ## Benchmarks
 
-All measurements use paired testing with 200 warmup iterations, 500 samples, and Welch's t-test for significance. All runners accumulate output arrays (vertices + elements) for a fair comparison. Run `node benchmarks/benchmark.mjs` to reproduce
+All measurements use paired testing with 200 warmup iterations, 500 samples, and a paired t-test for significance. All runners accumulate output arrays (vertices + elements) for a fair comparison. Run `node benchmarks/benchmark.mjs` to reproduce
 
 ### Cold path (new instance per call)
 
 | Workload | libtess.js | libtess-ts | tess2.js | JS vs TS | JS vs T2 |
 |---|---|---|---|---|---|
-| Glyph, 60v | 24 us | 23 us | 30 us | -5% | +23% |
-| Self-intersecting glyph, 224v | 86 us | 78 us | 114 us | -9% | +34% |
-| Star, 1K vertices | 412 us | 399 us | 625 us | -3% | +52% |
-| Star, 7K vertices | 3451 us | 3028 us | 5350 us | -12% | +55% |
-| poly2tri dude, 104v | 44 us | 38 us | 49 us | -14% | +13% |
-| OSM building, 22v | 16 us | 10 us | 15 us | -36% | -3% |
-| OSM NYC z14, 475v | 341 us | 289 us | 550 us | -15% | +61% |
-| Dense intersections, 40v | 1070 us | 919 us | 1287 us | -14% | +20% |
+| Glyph, 60v | 28 us | 25 us | 31 us | -11% | +10% |
+| Self-intersecting glyph, 224v | 84 us | 66 us | 118 us | -22% | +40% |
+| Star, 1K vertices | 395 us | 285 us | 605 us | -28% | +53% |
+| Star, 7K vertices | 3549 us | 2459 us | 5392 us | -31% | +52% |
+| Grid, 900 contours, 10.8Kv | 13482 us | 5559 us | 17612 us | -59% | +31% |
+| poly2tri dude, 104v | 43 us | 35 us | 47 us | -18% | +9% |
+| OSM building, 22v | 15 us | 11 us | 17 us | -31% | +8% |
+| OSM NYC z14, 475v | 219 us | 156 us | 348 us | -29% | +59% |
+| Dense intersections, 40v | 822 us | 637 us | crash | -23% | crash |
 
 ### Warm path (reused instance, libtess.js vs libtess-ts)
 
 | Workload | libtess.js | libtess-ts | Diff | Significance |
 |---|---|---|---|---|
-| Glyph, 60v | 28 us | 19 us | -33% | p < 0.0001 |
-| Self-intersecting glyph, 224v | 92 us | 82 us | -10% | p < 0.0001 |
-| Star, 1K vertices | 434 us | 391 us | -10% | p < 0.0001 |
-| Star, 7K vertices | 4651 us | 3960 us | -15% | p < 0.0001 |
-| poly2tri dude, 104v | 44 us | 33 us | -25% | p < 0.0001 |
-| OSM NYC z14, 475v | 218 us | 187 us | -15% | p < 0.0001 |
-| Dense intersections, 40v | 831 us | 706 us | -15% | p < 0.0001 |
+| Glyph, 60v | 28 us | 17 us | -39% | p < 0.0001 |
+| Self-intersecting glyph, 224v | 88 us | 66 us | -26% | p < 0.0001 |
+| Star, 1K vertices | 443 us | 316 us | -29% | p < 0.0001 |
+| Star, 7K vertices | 4468 us | 3182 us | -29% | p < 0.0001 |
+| Grid, 900 contours, 10.8Kv | 13620 us | 5704 us | -58% | p < 0.0001 |
+| poly2tri dude, 104v | 44 us | 31 us | -29% | p < 0.0001 |
+| OSM NYC z14, 475v | 222 us | 148 us | -33% | p < 0.0001 |
+| Dense intersections, 40v | 858 us | 684 us | -20% | p < 0.0001 |
 
 Negative percentages mean the second library is faster
 

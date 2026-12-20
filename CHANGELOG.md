@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.1] - 2026-12-19
+
+Output is identical to 0.1.0 on all existing test fixtures
+
+- Fixed the event queue handing out a removed vertex when contours share a point (polygons over 128 vertices), which gave wrong triangles
+- 2-3x faster with hundreds of contours: joining or splitting face loops relabels the smaller one
+- 15-20% faster on large shapes: typed-array merge sort for the event queue
+- Many-contour workload in the benchmark suite
+
 ## [0.1.0] - 2026-12-15
 
 - Fixed type declarations under `moduleResolution: "node16"` / `"nodenext"` ([#2](https://github.com/countertype/libtess-ts/issues/2))

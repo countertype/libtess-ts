@@ -113,6 +113,13 @@ export class Mesh {
   eHeadSym: HalfEdge;
   vertexCount: number = 0;
 
+  // While true (during the sweep), joining or splitting face loops relabels
+  // only the smaller of the two loops. The Face objects may trade roles to
+  // make that possible, so callers must not hold a Face reference across a
+  // mesh operation while this is set. Face list order, anEdge and inside
+  // flags come out the same as with the plain walk
+  balanced: boolean = false;
+
   constructor() {
     const v = new Vertex();
     const f = new Face();
@@ -254,6 +261,83 @@ export class Mesh {
     fPrev.next = fNext;
   }
 
+  // Merge the loop of fDel into fKeep and remove fDel from the face list.
+  // Both loops must still be intact (call before splicing)
+  private joinFaces(fDel: Face, fKeep: Face) {
+    if (this.balanced) {
+      const sDel = fDel.anEdge;
+      const sKeep = fKeep.anEdge;
+      let d = sDel.Lnext;
+      let k = sKeep.Lnext;
+      while (d !== sDel && k !== sKeep) {
+        d = d.Lnext;
+        k = k.Lnext;
+      }
+      if (d !== sDel) {
+        // fKeep's loop is the smaller one: relabel it to the fDel object,
+        // then move that object into fKeep's place in the list
+        k = sKeep;
+        do {
+          k.Lface = fDel;
+          k = k.Lnext;
+        } while (k !== sKeep);
+
+        fDel.next.prev = fDel.prev;
+        fDel.prev.next = fDel.next;
+
+        const fPrev = fKeep.prev;
+        const fNext = fKeep.next;
+        fDel.prev = fPrev;
+        fDel.next = fNext;
+        fPrev.next = fDel;
+        fNext.prev = fDel;
+
+        fDel.anEdge = sKeep;
+        fDel.inside = fKeep.inside;
+        return;
+      }
+    }
+    this.killFace(fDel, fKeep);
+  }
+
+  // One loop has just been split in two. eNewLoop's loop becomes a new face
+  // listed just before the old one, with anEdge = eNewLoop and the old
+  // face's inside flag; eOldLoop's loop stays the old face
+  private splitFace(eNewLoop: HalfEdge, eOldLoop: HalfEdge) {
+    const fOld = eOldLoop.Lface;
+    const fNew = new Face();
+    if (this.balanced) {
+      let a = eNewLoop.Lnext;
+      let b = eOldLoop.Lnext;
+      while (a !== eNewLoop && b !== eOldLoop) {
+        a = a.Lnext;
+        b = b.Lnext;
+      }
+      if (a !== eNewLoop) {
+        // The old loop is the smaller one: give it the fresh object, which
+        // takes over the old face's role, listed just after fOld. The fOld
+        // object keeps its edges on the larger loop and plays the new face
+        b = eOldLoop;
+        do {
+          b.Lface = fNew;
+          b = b.Lnext;
+        } while (b !== eOldLoop);
+
+        const fNext = fOld.next;
+        fNew.prev = fOld;
+        fNew.next = fNext;
+        fOld.next = fNew;
+        fNext.prev = fNew;
+
+        fNew.anEdge = fOld.anEdge;
+        fNew.inside = fOld.inside;
+        fOld.anEdge = eNewLoop;
+        return;
+      }
+    }
+    this.makeFace(fNew, eNewLoop, fOld);
+  }
+
   makeEdge() {
     const newVertex1 = new Vertex();
     const newVertex2 = new Vertex();
@@ -277,7 +361,7 @@ export class Mesh {
     }
     if (eDst.Lface !== eOrg.Lface) {
       joiningLoops = true;
-      this.killFace(eDst.Lface, eOrg.Lface);
+      this.joinFaces(eDst.Lface, eOrg.Lface);
     }
 
     this.spliceInternal(eDst, eOrg);
@@ -288,8 +372,7 @@ export class Mesh {
       eOrg.Org.anEdge = eOrg;
     }
     if (!joiningLoops) {
-      const newFace = new Face();
-      this.makeFace(newFace, eDst, eOrg.Lface);
+      this.splitFace(eDst, eOrg);
       eOrg.Lface.anEdge = eOrg;
     }
   }
@@ -300,19 +383,19 @@ export class Mesh {
 
     if (eDel.Lface !== eDel.Sym.Lface) {
       joiningLoops = true;
-      this.killFace(eDel.Lface, eDel.Sym.Lface);
+      this.joinFaces(eDel.Lface, eDel.Sym.Lface);
     }
 
     if (eDel.Onext === eDel) {
       this.killVertex(eDel.Org, null);
     } else {
-      eDel.Sym.Lface.anEdge = eDel.Sym.Lnext;
+      const eOprev = eDel.Sym.Lnext;
+      eDel.Sym.Lface.anEdge = eOprev;
       eDel.Org.anEdge = eDel.Onext;
 
-      this.spliceInternal(eDel, eDel.Sym.Lnext);
+      this.spliceInternal(eDel, eOprev);
       if (!joiningLoops) {
-        const newFace = new Face();
-        this.makeFace(newFace, eDel, eDel.Lface);
+        this.splitFace(eDel, eOprev);
       }
     }
 
@@ -367,7 +450,7 @@ export class Mesh {
 
     if (eDst.Lface !== eOrg.Lface) {
       joiningLoops = true;
-      this.killFace(eDst.Lface, eOrg.Lface);
+      this.joinFaces(eDst.Lface, eOrg.Lface);
     }
 
     this.spliceInternal(eNew, eOrg.Lnext);
@@ -380,8 +463,7 @@ export class Mesh {
     eOrg.Lface.anEdge = eNewSym;
 
     if (!joiningLoops) {
-      const newFace = new Face();
-      this.makeFace(newFace, eNew, eOrg.Lface);
+      this.splitFace(eNew, eNewSym);
     }
     return eNew;
   }
